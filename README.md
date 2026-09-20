@@ -126,7 +126,7 @@ hardware/schematic/
 
 ### PCB
 
-The complete PCB design is provided in source, PDF, and 3D model formats.
+The complete PCB design is provided in source and 3D model formats.
 
 * `PCB_AUDIO5822.json` — EasyEDA PCB source file
 * `OBJ_AUDIO5822.obj` — 3D model
