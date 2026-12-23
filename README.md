@@ -8,7 +8,7 @@ AUDIO5822 is a compact mono Class-D audio amplifier platform built around the **
 
 The project was developed with embedded audio applications in mind, particularly systems based on the ESP32 family and other digital platforms capable of providing compatible I²C and I²S control/data interfaces.
 
-The repository contains the complete hardware design, PCB manufacturing files, 3D resources, technical documentation, and firmware-related material associated with the platform.
+The repository contains the complete hardware design, PCB manufacturing files, 3D resources, and technical documentation. Firmware examples are kept in separate repositories.
 
 ## Design Environment
 
@@ -38,7 +38,7 @@ The corresponding EasyEDA source files and exported hardware files are included 
 * TAS5822 Class-D audio amplifier
 * MONO / PBTL output configuration
 * Designed for embedded audio systems
-* Compatible with ESP32 and ESP32-S3 based systems
+* Compatible with ESP32 and ESP32-S3 based systems (I²C and I²S)
 * Digital control through I²C
 * Digital audio input through I²S
 * 3.3 V / 1.8 V digital control and data interface compatibility
@@ -64,6 +64,8 @@ Example target platforms include the **ESP32** and **ESP32-S3**, although the bo
 
 ## Power
 
+* The **3.3 V or 1.8 V digital supply (DVDD)** must be provided externally through `J1`; the board has no regulator.
+* External pull-up resistors are required on SDA and SCL, and PDN must be driven or pulled high to enable the amplifier.
 * Nominal supply: **12 V**
 * PVDD operating range can reach approximately **26 V**, depending on the intended TAS5822 operating conditions and system configuration.
 * Mono speaker output through the TAS5822 output stage and LC filter.
@@ -74,7 +76,8 @@ Example target platforms include the **ESP32** and **ESP32-S3**, although the bo
 
 AUDIO5822 can be integrated into embedded systems such as:
 
-* ESP32 / ESP32-S3 Bluetooth audio receivers
+* ESP32 Bluetooth audio receivers
+* ESP32-S3 SD audio players
 * Embedded speakers and audio terminals
 * IoT audio devices
 * Digital audio prototypes
@@ -99,14 +102,12 @@ AUDIO5822/
 │   │
 │   ├── pcb/
 │   │   ├── PCB_AUDIO5822.json  
-│   │   └── OBJ_AUDIO5822.obj
+│   │   └── OBJ_AUDIO5822.zip
 │   │
 │   └── manufacturing/
 │       ├── GERBER_AUDIO5822.zip
 │       ├── BOM_AUDIO5822.csv
-│       └── Pick_and_place_AUDIO5822.csv
-│
-└── firmware/
+│       └── PICKANDPLACE_AUDIO5822.csv
 ```
 
 ## Hardware Files
@@ -116,7 +117,7 @@ AUDIO5822/
 The complete electrical schematic is provided in both source and PDF formats.
 
 * `SCH_AUDIO5822.json` — EasyEDA schematic source file
-* `SCH_AUDIO5822_.pdf` — PDF schematic documentation
+* `SCH_AUDIO5822.pdf` — PDF schematic documentation
 
 Location:
 
@@ -129,7 +130,7 @@ hardware/schematic/
 The complete PCB design is provided in source and 3D model formats.
 
 * `PCB_AUDIO5822.json` — EasyEDA PCB source file
-* `OBJ_AUDIO5822.obj` — 3D model
+* `OBJ_AUDIO5822.zip` — 3D model
 
 Location:
 
@@ -143,7 +144,7 @@ The manufacturing directory contains the files required for PCB fabrication and 
 
 * `GERBER_AUDIO5822.zip` — Gerber manufacturing files
 * `BOM_AUDIO5822.csv` — Bill of Materials
-* `Pick_and_place_AUDIO5822.csv` — Pick and Place file
+* `PICKANDPLACE_AUDIO5822.csv` — Pick and Place file
 
 Location:
 
@@ -180,7 +181,11 @@ The complete technical documentation is available in the project datasheet:
 
 The repository contains the main hardware source files, manufacturing outputs, 3D model, and technical documentation required to inspect and reproduce the AUDIO5822 hardware design.
 
-Firmware examples and additional software resources may be added in future revisions.
+The board has been tested at 12 V.
+
+## Firmware Example
+
+[ESP32 Bluetooth Audio Receiver](https://github.com/juanara-embedded/ESP32-Bluetooth-Audio-Receiver-AUDIO5822): a Bluetooth A2DP receiver using an ESP32 and AUDIO5822.
 
 ## Author
 
